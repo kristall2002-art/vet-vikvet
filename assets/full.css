@@ -1,7 +1,8 @@
 /* Полный сайт «ВикВет»: добавки к общей основе base.css (разделы, врачи, прайс, галерея, статьи) */
 @media(min-width:861px){.hdr .wrap{flex-wrap:wrap;gap:0 22px;padding-top:10px}.hdr .hhrs{margin-left:auto}.hdr .nav{order:9;flex:1 0 100%;margin:8px 0 0;justify-content:space-between;gap:14px;border-top:1px solid var(--line)}.hdr .nav a{padding:10px 0;font-size:.95rem}}
+@media(max-width:860px){html[data-alt="1"] .hdr.open .nav{background:#f4f2ee}}
 @media(max-width:1060px){.hdr .hhrs{display:none}.hdr .a11y{margin-left:auto}}
-@media(max-width:860px){.hdr.open .nav{max-height:calc(100vh - 80px);overflow:auto}}
+@media(max-width:860px){.hdr.open .nav{background:#101010;max-height:calc(100vh - 80px);overflow:auto}}
 .hhrs{font-size:.86rem;color:var(--muted);white-space:nowrap}
 .more{margin-top:26px}
 .docs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.docs.d4{grid-template-columns:repeat(4,minmax(0,1fr))}

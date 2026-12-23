@@ -8,7 +8,9 @@
   });
   var q=d.getElementById('pq');
   if(q)q.addEventListener('input',function(){
-    var n=0;
+    var n=0,v=q.value.trim().toLowerCase();
+    /* ищем с начала слова: «узи» не должно находить «инфузия» */
+    d.querySelectorAll('[data-row]').forEach(function(r){var t=' '+r.textContent.toLowerCase().replace(/[^a-zа-яё0-9]+/g,' ');r.style.display=!v||v.split(/\s+/).every(function(w){return t.indexOf(' '+w)>=0})?'':'none'});
     d.querySelectorAll('.pgroups .card').forEach(function(c){
       var k=[].some.call(c.querySelectorAll('[data-row]'),function(r){return r.style.display!=='none'});
       c.style.display=k?'':'none';if(k)n++;

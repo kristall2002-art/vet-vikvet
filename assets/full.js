@@ -43,17 +43,48 @@
     if(off)[].forEach.call(d.querySelectorAll('.rv'),function(x){x.classList.remove('rv','in')});
   }
   motion();
-  if(!window.IntersectionObserver||H.classList.contains('mvoff'))return;
+  /* следы лап: шаги расставляем по ширине экрана, идут, только пока цепочка видна */
+  var T=[].slice.call(d.querySelectorAll('.ltr'));
+  function steps(t){
+    var w=t.offsetWidth,h=t.offsetHeight,L=w>860,z=L?36:26,st=L?62:44,n=Math.floor((w-st)/st)+1,o=(w-(n-1)*st)/2,back=t.classList.contains('bk'),g=t.querySelector('svg');
+    if(!w||t._w===w)return;t._w=w;t._k=0;t.classList.toggle('lg',L);
+    [].forEach.call(t.querySelectorAll('span'),function(x){t.removeChild(x)});
+    for(var i=0;i<n;i++){
+      var p=d.createElement('span'),q=o+i*st;p.appendChild(g.cloneNode(true));
+      p.style.left=(back?w-q:q).toFixed(1)+'px';p.style.top=(h/2+(i%2?-1:1)*z*.36+Math.sin(i*.5)*h*.07).toFixed(1)+'px';
+      t.appendChild(p);
+    }
+  }
+  T.forEach(steps);
+  addEventListener('resize',function(){T.forEach(steps)});
+  if(!window.IntersectionObserver)return;
+  var to=new IntersectionObserver(function(es){es.forEach(function(e){e.target._on=e.isIntersecting})});
+  T.forEach(function(t){to.observe(t)});
+  function op(l,i,v){if(l[i])l[i].style.opacity=v}
+  if(T.length)setInterval(function(){
+    if(d.hidden||H.classList.contains('mvoff'))return;
+    T.forEach(function(t){
+      if(!t._on)return;
+      var l=t.querySelectorAll('span'),n=l.length,k=t._k++;   /* n шагов вперёд, 4 с стоят, хвост гаснет шаг за шагом */
+      op(l,k,.95);op(l,k-2,.64);op(l,k-n-24,0);
+      if(k>2*n+30)t._k=0;
+    });
+  },170);
+  if(H.classList.contains('mvoff'))return;
   /* блоки появляются, когда до них докрутили; то, что уже на экране, не трогаем */
-  var vh=innerHeight,io=new IntersectionObserver(function(es){es.forEach(function(e){
-    if(!e.isIntersecting)return;var x=e.target;io.unobserve(x);x.classList.add('in');
-    setTimeout(function(){x.classList.remove('rv','in');x.style.removeProperty('--rd')},1700);
+  var vh=innerHeight,W=[],io=new IntersectionObserver(function(es){es.forEach(function(e){
+    var k=W.indexOf(e.target);if(!e.isIntersecting||k<0)return;
+    W.slice(0,k+1).forEach(show);   /* быстро пролистали — то, что выше, тоже показываем */
   })},{rootMargin:'0px 0px -7% 0px'});
+  function show(x){
+    var k=W.indexOf(x);if(k<0)return;W.splice(k,1);io.unobserve(x);x.classList.add('in');
+    setTimeout(function(){x.classList.remove('rv','in');x.style.removeProperty('--rd')},1700);
+  }
   [].forEach.call(d.querySelectorAll('main .card:not(.float),main .tile,main .doc,main .art,main .gal button,main .pstrip img,main .aimgs img,main .two>*,main .lst li,main .steps li,main .acc,main h2,main .warn'),function(x){
     if(x.closest('.pxfirst')||x.closest('.lh')||x.getBoundingClientRect().top<vh)return;
     var p=x.parentNode.closest&&x.parentNode.closest('.rv');if(p)return;
     var k=[].indexOf.call(x.parentNode.children,x)%(vh>innerWidth?2:4);
-    x.style.setProperty('--rd',(k*.08)+'s');x.classList.add('rv');io.observe(x);
+    x.style.setProperty('--rd',(k*.08)+'s');x.classList.add('rv');W.push(x);io.observe(x);
   });
   /* цифры на главной набегают, когда их блок показался */
   var f=d.querySelector('.pxfirst'),ns=d.querySelector('.nums');

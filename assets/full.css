@@ -106,3 +106,29 @@ html.mvoff .lband.fly .la{animation:none;left:auto;right:3%}html.mvoff .lband.ru
   html.mvon .lband.fly .la{animation:lafly 24s linear infinite;left:0;right:auto}html.mvon .lband.run .la[data-la="02"]{animation:larun 14s linear infinite;left:0;transform:none}
 }
 @media(max-width:899px){.px-mid img,.px-near img{filter:none}}   /* телефон: тень под каждым кадром движения не пересчитываем */
+
+/* ===== мультики и следы лап (Юрий, 23.12) ===== */
+.an{--fh:clamp(150px,20vw,280px);width:calc(var(--fh)*var(--r));height:var(--fh);max-width:100%}.an.wd{--fh:clamp(118px,15vw,205px)}
+/* шапка страницы: слева текст, справа крупный мультик, под ними следы; на телефоне мультик под текстом */
+.phead.hf{position:relative;overflow:hidden;overflow:clip;padding-top:clamp(36px,4.6vw,64px);padding-bottom:clamp(62px,7.4vw,104px)}
+.hf>.wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center;position:relative;z-index:1}.hf .lead{margin-bottom:0}
+.pfig{max-width:46vw}.pfig .an.wd{--fh:clamp(118px,11.5vw,162px)}
+@media(max-width:900px){.hf>.wrap{grid-template-columns:minmax(0,1fr);gap:20px}.pfig{max-width:none;display:flex;justify-content:center}}
+/* мультик у заголовка раздела и в пустой клетке сетки */
+.lh>.la{width:clamp(110px,13vw,170px);height:clamp(110px,13vw,170px)}
+.lh.big>.an{--fh:clamp(112px,13vw,170px);width:calc(var(--fh)*var(--r));height:var(--fh)}.lh.big>.an.wd{--fh:clamp(76px,9vw,124px)}
+.cell{display:flex;align-items:center;justify-content:center;min-width:0;padding:10px}.cell .an{--fh:clamp(120px,17vw,230px)}
+/* цепочка следов: шаг за шагом слева направо (.bk — справа налево), хвост гаснет; шагает full.js, пока цепочка видна: без css-анимаций, иначе каждый след — отдельный слой и телефон дёргается */
+.lt{position:relative}.lt>.wrap{position:relative;z-index:1}
+.ltr{position:absolute;left:0;right:0;top:0;height:clamp(48px,7vw,96px);z-index:0;pointer-events:none;color:var(--accent)}.ltr>svg{display:none}
+.hf>.ltr{top:auto;bottom:4px;height:clamp(50px,6.4vw,88px)}
+.ltr.row{position:relative;grid-column:1/-1;height:clamp(44px,5vw,70px)}
+.ltr span{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;opacity:0}
+.ltr.lg span{width:36px;height:36px;margin:-18px 0 0 -18px}
+.ltr span svg{display:block;width:100%;height:100%;fill:currentColor;transform:rotate(90deg)}.ltr.bk span svg{transform:rotate(-90deg)}
+/* следы за бегущим котёнком — крупнее и в цвет сайта */
+html .lband .lpaw{color:var(--accent);width:calc(var(--bh)*.34);height:calc(var(--bh)*.34);margin:calc(var(--bh)*-.17) 0 0 calc(var(--bh)*-.17);animation-name:vprint}
+@keyframes vprint{0%{opacity:0}8%{opacity:.9}65%{opacity:.6}100%{opacity:0}}
+html.mvoff .ltr span{opacity:.5!important}
+html[data-hc="1"] .ltr,html[data-hc="1"] .pfig,html[data-hc="1"] .cell{display:none!important}
+@media print{.ltr,.pfig,.cell{display:none!important}}

@@ -18,7 +18,8 @@
   function start(el){
     if(el._a){if(!still())el._a.play();return}
     el._a=lottie.loadAnimation({container:el,renderer:'svg',loop:true,autoplay:false,path:'assets/anim/'+el.getAttribute('data-la')+'.json',
-      rendererSettings:{preserveAspectRatio:el.getAttribute('data-fit')==='slice'?'xMidYMid slice':'xMidYMid meet',progressiveLoad:true}});
+      rendererSettings:{preserveAspectRatio:el.getAttribute('data-fit')==='slice'?'xMidYMid slice':'xMidYMid meet',progressiveLoad:true,viewBoxSize:el.getAttribute('data-vb')||undefined}});   // data-vb — где в кадре сам зверёк: без пустых полей вокруг
+    if(el.hasAttribute('data-vb'))el._a.setSubframe(false);   // крупный мультик — в своём темпе кадров, телефону легче
     el._a.addEventListener('DOMLoaded',function(){el.classList.add('lo');if(still()||!el._on)el._a.goToAndStop(Math.floor(el._a.totalFrames*.35),true);else el._a.play()});
   }
   var io=new IntersectionObserver(function(es){es.forEach(function(e){var el=e.target;el._on=e.isIntersecting;

@@ -1,6 +1,5 @@
 /* Полный сайт «ВикВет»: добавки к общей основе base.css (разделы, врачи, прайс, галерея, статьи) */
 @media(min-width:861px){.hdr .wrap{flex-wrap:wrap;gap:0 22px;padding-top:10px}.hdr .hhrs{margin-left:auto}.hdr .nav{order:9;flex:1 0 100%;margin:8px 0 0;justify-content:space-between;gap:14px;border-top:1px solid var(--line)}.hdr .nav a{padding:10px 0;font-size:.95rem}}
-@media(max-width:860px){html[data-alt="1"] .hdr.open .nav{background:#f4f2ee}}
 @media(max-width:1060px){.hdr .hhrs{display:none}.hdr .a11y{margin-left:auto}}
 @media(max-width:860px){.hdr.open .nav{background:#101010;max-height:calc(100vh - 80px);overflow:auto}}
 .hhrs{font-size:.86rem;color:var(--muted);white-space:nowrap}
@@ -32,10 +31,78 @@
 .lb{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}.lb.on{display:flex}.lb img{max-width:100%;max-height:92vh;border-radius:6px}.lb button{position:absolute;right:16px;top:10px;font-size:36px;line-height:1;background:none;border:0;color:#fff;cursor:pointer}
 .modal .box .btn{width:100%;margin:6px 0 10px;color:#fff}
 /* шапка плотная: текст под ней не просвечивает */
-.v15 .hdr{background:#101010}html[data-alt="1"] .v15 .hdr{background:#f4f2ee}
+.v15 .hdr{background:#101010}html[data-alt="1"] .v15 .hdr{background:#eceef1}
 .kpv{font-family:var(--fh);font-size:1.9rem;line-height:1.2;color:var(--accent)}
 .doc.lead{grid-column:1/-1;flex-direction:row}.doc.lead .phw{flex:0 0 min(300px,38%);aspect-ratio:auto}.doc.lead .tx{justify-content:center;padding:26px 32px}.doc.lead h3{font-size:1.5rem}.doc.lead .adm{margin-top:0}
 html[data-hc="1"] .doc .phw,html[data-hc="1"] .art .aw{display:none}
 @media(max-width:980px){.docs,.docs.d4,.arts{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr);gap:26px}.pgroups{columns:1}}
 @media(max-width:700px){.gal{columns:2;column-gap:10px}.gal button{margin-bottom:10px}.gal span{padding:9px 11px 11px;font-size:.84rem}.pstrip{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 @media(max-width:560px){.g4.tiles,.grid.keyp{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tiles .tile{padding:14px 12px;font-size:.9rem;overflow-wrap:break-word}.tiles .tile .ico{width:36px;height:36px;margin-bottom:4px}.keyp .card{padding:16px}.kpv{font-size:1.5rem}.doc.lead .phw{flex-basis:38%}.doc.lead .tx{padding:14px 14px 16px;justify-content:flex-start}.doc.lead h3{font-size:1.1rem}.arts{grid-template-columns:minmax(0,1fr)}.docs,.docs.d4{gap:12px}.doc .tx{padding:13px 13px 16px}.doc h3{font-size:1rem}.doc .role,.doc .adm{font-size:.84rem}.doc p{font-size:.86rem}.seam .in{gap:10px}}
+
+/* ===== светлая тема: мягкий серый (Сергей 23.12: «светло-серый какой-то»), не белый ===== */
+html{color-scheme:dark}
+html[data-alt="1"]{color-scheme:only light;--bg:#e4e7ea;--fg:#1c1f23;--muted:#50565d;--accent:#c4350f;--card:#f2f4f6;--alt:#d9dde1;--soft:#d2d7dc;--line:rgba(28,31,35,.15);--hbg:#eceef1;--fbg:#2b2f35;--mbg:#f7f8f9;--mfg:#1c1f23;--sh:0 10px 26px -20px rgba(30,36,44,.55)}
+html[data-alt="1"] .v15{--pxbg:#d9dde1;--pxpaw:rgba(28,31,35,.055);--pxglow:rgba(255,255,255,.85);--pxg:var(--bg);--pxline:#e64a22;--pxsh:rgba(40,46,54,.28)}
+html[data-alt="1"] .btn:not(.ghost),html[data-alt="1"] .mbar .rec{background:#dc4218;border-color:#dc4218;color:#fff}
+html[data-alt="1"] .card,html[data-alt="1"] .doc,html[data-alt="1"] .art,html[data-alt="1"] .gal button{box-shadow:var(--sh)}
+html[data-alt="1"] .mbar{box-shadow:0 10px 28px -10px rgba(30,36,44,.5),0 0 0 1px rgba(28,31,35,.08)}
+html[data-alt="1"] .hdr{border-bottom:1px solid var(--line)}
+html[data-alt="1"] .modal .box .btn{color:#fff}
+/* окно записи: в тёмной теме тёмное, в светлой светло-серое */
+.modal .box{background:#1d1d1d;color:#f2f2f2;box-shadow:0 0 0 1px rgba(255,255,255,.1)}.modal .box p{color:#c4c4c4!important}.modal .box a:not(.btn),.modal .box a.big{color:#fff}.modal .x{color:#ccc}
+html[data-alt="1"] .modal .box{background:#f2f4f6;color:#1c1f23;box-shadow:none}html[data-alt="1"] .modal .box p{color:#50565d!important}html[data-alt="1"] .modal .box a:not(.btn),html[data-alt="1"] .modal .box a.big{color:#1c1f23}html[data-alt="1"] .modal .x{color:#50565d}
+/* телефон: карточка контактов закрывает белую панель карты Яндекса */
+@media(max-width:560px){.cover .float{margin-top:-98px}}
+.thx body,.thx .hdr,.thx .card,.thx .doc,.thx .art,.thx .tile,.thx .sec,.thx .chip,.thx .pxstage,.thx .px-back,.thx .mbar,.thx .ftr{transition:background-color .35s,color .35s!important}
+
+/* переключатели: фон — в шапке на всех экранах, на телефоне ещё в меню */
+.tsw,.msw{position:relative;flex:none;display:inline-grid;grid-template-columns:1fr 1fr;align-items:center;justify-items:center;width:70px;height:38px;padding:0;border:2px solid var(--accent);border-radius:20px;background:var(--soft);color:var(--fg);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tsw svg{display:block;width:18px;height:18px}.tsw span{position:relative;z-index:1;display:block;opacity:.75;transition:color .25s,opacity .25s}
+.kn{position:absolute;left:2px;top:2px;width:31px;height:30px;border-radius:15px;background:var(--accent);transition:transform .28s cubic-bezier(.3,1.4,.5,1)}
+.tsw span:nth-of-type(1){color:#fff;opacity:1}
+html[data-alt="1"] .tsw .kn{transform:translateX(33px)}html[data-alt="1"] .tsw span:nth-of-type(1){color:inherit;opacity:.6}html[data-alt="1"] .tsw span:nth-of-type(2){color:#fff;opacity:1}
+.msw .kn{transform:translateX(33px)}.msw[aria-checked="false"] .kn{transform:none;background:var(--muted)}.msw[aria-checked="false"]{border-color:var(--muted)}
+.tsw:focus-visible,.msw:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+.nset{display:none}
+@media(max-width:860px){
+  .hdr .htsw{order:1;margin-left:auto}.hdr .wrap>.burger{order:2;margin-left:0;width:40px;height:40px}.hdr .hbtn{order:3}
+  .hdr.open .nav{background:#101010;animation:vmenu .3s ease-out}html[data-alt="1"] .hdr.open .nav{background:#eceef1}
+  .hdr.open .nset{display:block;padding-top:10px}
+  .nset>div{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:52px;font-weight:600}
+  .nset .ab{display:flex;gap:8px}.nset .ab button{min-width:46px;height:38px;border:1px solid var(--muted);border-radius:19px;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+}
+@media(max-width:560px){.hdr .hbtn{display:none}.hdr .wrap{gap:12px}}   /* «Записаться» на телефоне всегда видно в нижней панели */
+@keyframes vmenu{from{opacity:0;transform:translateY(-10px)}}
+
+/* ===== движение ===== */
+/* зверята дышат и наклоняют головы, лапки плывут, волна качается: на компьютере это делает мышь, на телефоне мыши нет */
+@keyframes vkit{0%,100%{transform:none}30%{transform:translateY(-2.4%) rotate(-3deg)}65%{transform:translateY(-.6%) rotate(1.4deg)}}
+@keyframes vpup{0%,100%{transform:none}40%{transform:translateY(-2%) rotate(2.6deg)}75%{transform:translateY(-.4%) rotate(-1.2deg)}}
+@keyframes vpaw{from{translate:0 12px}to{translate:0 -26px}}
+@keyframes vwave{from{transform:translateX(-1.4%)}to{transform:translateX(1.4%)}}
+@keyframes vring{0%,88%,100%{transform:none}91%{transform:rotate(18deg) scale(1.15)}94%{transform:rotate(-14deg) scale(1.15)}97%{transform:rotate(8deg)}}
+.px img{transform-origin:50% 100%}
+html.pxready:not(.mvoff):not(.mvg) .px-mid img{animation:pxinM 1.5s cubic-bezier(.16,1,.3,1) .15s both,vkit 5.2s ease-in-out 1.8s infinite}
+html.pxready:not(.mvoff):not(.mvg) .px-near img{animation:pxinN 1.5s cubic-bezier(.16,1,.3,1) .3s both,vpup 6.1s ease-in-out 2s infinite}
+html.mvg.pxready .px-mid img{animation:vkit 6.5s ease-in-out .6s infinite}html.mvg.pxready .px-near img{animation:vpup 7.5s ease-in-out .8s infinite}
+html:not(.mvoff) .px-paws svg{animation:vpaw 5s ease-in-out infinite alternate}html:not(.mvoff) .px-paws svg:nth-child(2n){animation-duration:6.8s;animation-direction:alternate-reverse}
+html:not(.mvoff):not(.mvg) .px-ground svg{animation:vwave 5.5s ease-in-out infinite alternate}
+html:not(.mvoff) .mbar .rec span{display:inline-block;animation:vring 6s ease-in-out 3s infinite}
+.btn,.mbar a,.mbar button{-webkit-tap-highlight-color:transparent}.btn:active,.chip:active,.art:active{transform:scale(.97)}
+/* блоки появляются при прокрутке (full.js), фото при этом чуть отъезжают */
+.rv{opacity:0;transform:translateY(30px)}.rv img{transform:scale(1.1)}
+.rv.in{opacity:1;transform:none;transition:opacity .6s ease-out var(--rd,0s),transform .7s cubic-bezier(.16,1,.3,1) var(--rd,0s)}.rv.in img{transform:none;transition:transform 1.1s cubic-bezier(.16,1,.3,1) var(--rd,0s)}
+.mvg .rv,.mvg .rv img{transform:none}
+html[data-hc="1"] .rv{opacity:1!important;transform:none!important}
+@media print{.rv{opacity:1!important;transform:none!important}}
+/* анимация выключена на сайте */
+html.mvoff .px img,html.mvoff .pxtxt>*{animation:none!important}
+html.mvoff .lband.fly .la{animation:none;left:auto;right:3%}html.mvoff .lband.run .la[data-la="02"]{animation:none;left:50%;transform:translateX(-50%) scale(1.8)}
+/* в телефоне включено «убрать анимацию», а на сайте человек включил её сам */
+@media(prefers-reduced-motion:reduce){
+  html.mvon .pxs{height:calc(170vh - var(--hh));height:calc(170svh - var(--hh))}html.mvon .pxstage{position:sticky;top:var(--hh)}
+  html.mvon .px-ground{bottom:-100vh;bottom:-100svh;height:calc(100vh + var(--gh));height:calc(100svh + var(--gh))}html.mvon .px-ground::after{display:block}
+  html.mvon .pxafter{margin-top:-62vh;margin-top:-62svh}html.mvon .pxfirst{min-height:62vh;min-height:62svh;background:linear-gradient(transparent 62vh,var(--pxg) 62vh);background:linear-gradient(transparent 62svh,var(--pxg) 62svh)}
+  html.mvon .lband.fly .la{animation:lafly 24s linear infinite;left:0;right:auto}html.mvon .lband.run .la[data-la="02"]{animation:larun 14s linear infinite;left:0;transform:none}
+}
+@media(max-width:899px){.px-mid img,.px-near img{filter:none}}   /* телефон: тень под каждым кадром движения не пересчитываем */

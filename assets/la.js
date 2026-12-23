@@ -3,7 +3,7 @@
 (function(){
   'use strict';
   var d=document,H=d.documentElement;
-  var mq=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
+  var mq=window.vmqs||(window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false});
   var els=[].slice.call(d.querySelectorAll('.la[data-la]'));
   if(!els.length||!window.IntersectionObserver)return;
   function hc(){return H.getAttribute('data-hc')==='1'}
@@ -44,8 +44,10 @@
       b.appendChild(p);
     },60);
   });
-  d.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-a="hc"]'))setTimeout(function(){
+  function sync(){
     if(still())els.forEach(function(el){if(el._a)el._a.pause()});
     else els.forEach(function(el){if(el._on)load('assets/lottie_svg.min.js',function(){start(el)})});
-  },0)});
+  }
+  d.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-a="hc"]'))setTimeout(sync,0)});
+  if(mq.addEventListener)mq.addEventListener('change',sync);
 })();
